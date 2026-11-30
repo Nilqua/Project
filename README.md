@@ -32,7 +32,10 @@ Code/
 │   ├── real_calls/                   # กราฟและ CSV จากสายจริง Thai-H2H
 │   ├── samples/                      # ตัวอย่างคลิปเสียงแยกตามอารมณ์
 │   └── archive/                      # กราฟเดโมและผลทดสอบรุ่นแรก
-└── Project_1_Obsidian/               # เอกสารแผนงานและบันทึก Project 1 & 2
+└── Project_1_Obsidian/                   # เอกสารแผนงานและบันทึก Project 1 & 2
+    ├── Requirements.md                   # ข้อกำหนดและขอบเขตระบบ Project 2
+    ├── Labeling-Web-Spec.md              # โครงร่างเว็บช่วยติดป้าย Thai-H2H
+    ├── References-and-Scoring-Rubric.md  # งานวิจัยอ้างอิงและเกณฑ์ Rubric
     ├── Context.md
     ├── Feedback.md
     ├── plan.md

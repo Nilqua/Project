@@ -1,15 +1,15 @@
-# Project Thesis (`BSCS69T1-13`): Call Center Speech Emotion Analysis & Service Rating
+# รายการงานโครงงาน (`BSCS69T1-13`): ระบบวิเคราะห์อารมณ์และประเมินบริการ Call Center
 
-> **Stage: Project 2 Kickoff (อัปเดต 2026-11-30)**: สอบข้อเสนอ **Project 1 ผ่านแล้ว** (2026-09-21) — จัดระเบียบโค้ดเบสและรวมฟีดแบ็กพร้อมเริ่ม **Project 2** (ส่ง `CS03S/D` 29 ธ.ค. | สอบ Midway 4–10 ม.ค. | สอบ Final 15–21 มี.ค.)
+> **สถานะปัจจุบัน (เริ่ม Project 2 — อัปเดต 2026-11-30):** สอบข้อเสนอ **Project 1 ผ่านแล้ว** (2026-09-21) — จัดระเบียบโค้ดเบส ฟีดแบ็ก และล็อก Requirement พร้อมเริ่ม **Project 2** (ส่ง `CS03S/D` 29 ธ.ค. | สอบ Midway 4–10 ม.ค. | สอบ Final 15–21 มี.ค.)
 
-## Phase 1: Speech Emotion Recognition (SER) [Completed]
+## ระยะที่ 1: ระบบรู้จำอารมณ์จากเสียงพูด (SER) [เสร็จสิ้น]
 - [x] ดาวน์โหลดและจัดโครงสร้าง ThaiSER Dataset (5 อารมณ์: Angry, Frustrated, Happy, Neutral, Sad)
 - [x] พัฒนา Baseline CNN Model จาก Mel-Spectrogram (`train_cnn.py`)
 - [x] Fine-tune Wav2Vec 2.0 (`airesearch/wav2vec2-large-xlsr-53-th`)
 - [x] รันการทดลองเปรียบเทียบครบ 6 Configurations (2 โมเดล × 3 subsets) พร้อมบันทึกผล 4 metrics (Acc, Precision, Recall, F1)
 - [x] บันทึกตารางสรุปผลลงใน `outputs/experiments/experiment_results_summary.md`
 
-## Phase 2: Speaker Diarization & Audio Pipeline [Completed / In Progress]
+## ระยะที่ 2: การแยกผู้พูดและท่อประมวลผลเสียง [ดำเนินการแล้วบางส่วน / กำลังต่อยอด]
 - [x] เตรียมและจัดระเบียบชุดข้อมูลบทสนทนาจริง Thai-H2H Call Center
 - [x] เชื่อมต่อ `pyannote.audio 3.1` สำหรับ Speaker Diarization
 - [x] พัฒนาเทคนิค Sliding Window (Window 4.0s, Hop 1.0s) พร้อม Batch Inference บน GPU
@@ -20,29 +20,29 @@
 - [ ] ทดลองใช้ EMA (Exponential Moving Average) เกลี่ยเส้นอารมณ์บน Sliding Window แทน Moving Average เดิม
 - [ ] ทดสอบและเปรียบเทียบกับ dataset ตัวอื่นที่มี ground truth label เป็นผลเฉลย และทดลองจัดทำ label เองแบบ majority vote หลายผู้ประเมินบนชุดข้อมูลที่ไม่มี label (อ.ทัศนวรรณ & อ.สุนีย์)
 
-## Phase 3: Service Rating Engine & Analytics [Prototype / Project 2 Priority]
+## ระยะที่ 3: ระบบคำนวณคะแนนบริการและการวิเคราะห์ [ต้นแบบ / งานหลัก Project 2]
 - [x] ออกแบบสูตรคำนวณคะแนนการบริการเบื้องต้น (Agent Baseline Stability + Customer De-escalation Bonus)
-- [x] พัฒนาระบบแบ่งช่วงบทสนทนา 3 ระยะ (Initial, Mid, Final) และวัด Emotion Trajectory
+- [x] พัฒนาระบบแบ่งช่วงบทสนทนา 3 ระยะ (ต้น, กลาง, ท้าย) และวัดแนวโน้มการเปลี่ยนอารมณ์
 - [x] พัฒนากราฟิกสรุปผล (`evaluate_call_center_real.py` -> `outputs/real_calls/`, โดยย้ายสคริปต์กราฟจำลองเดิมไปไว้ใน `scripts/archive/generate_call_center_graphs.py`):
-  - Graph 1: Dual-Track Emotion Timeline (Customer vs Agent)
-  - Graph 2: Phase Shift & Trajectory Comparison
-  - Graph 3: QA Service Score Card (0–5 ดาว) & Customer Emotion Distribution Pie Chart
-- [ ] ทบทวนและสรุป Requirements + ที่มาเหตุผลการคำนวณคะแนนให้ชัดเจนและแน่นขึ้น
-- [ ] หางานวิจัย/ข้อมูลทางวิชาการมาสนับสนุนเกณฑ์การวัดผลและให้คะแนนพนักงาน (อ.สุนีย์)
-- [ ] ทดลองสูตรให้คะแนนหลายรูปแบบ (แบบ 1 ต้น+ท้าย, แบบ 2 เฉลี่ย/วิเคราะห์ตลอดทั้งสาย) พร้อมทำ Visualization ของคะแนน แสดง Class Distribution และปรับเกณฑ์ Threshold ให้เสถียรยิ่งขึ้น (อ.ทัศนวรรณ & อ.สุนีย์)
+  - กราฟ 1: ไทม์ไลน์อารมณ์คู่ขนาน (ลูกค้าเทียบพนักงาน)
+  - กราฟ 2: เปรียบเทียบอารมณ์รายช่วง (ต้น / กลาง / ท้าย)
+  - กราฟ 3: บัตรคะแนนคุณภาพบริการ (0–5 ดาว) และสัดส่วนอารมณ์ลูกค้า
+- [x] ทบทวนและสรุป Requirements ให้ชัดเจนและแน่นขึ้น (ล็อก Spec ภาษาไทยแล้วใน [[Requirements|ข้อกำหนด Project 2]] — เหลือหา Paper ตัวจริงมารองรับสูตรคะแนน)
+- [x] หางานวิจัย/ข้อมูลทางวิชาการมาสนับสนุนเกณฑ์การวัดผลและให้คะแนนพนักงาน + ล็อก Human QA Rubric (อ.สุนีย์) — *(ล็อกเกณฑ์อ้างอิงตรงจาก Feng & Devillers 2023 และ Schmitt & Ultes 2015 พร้อมโหลด PDF Open-Access แล้วใน [[References-and-Scoring-Rubric|งานวิจัยอ้างอิงและเกณฑ์ Rubric]])*
+- [ ] ทดลองสูตรให้คะแนนหลายรูปแบบ (แบบ 1 ต้น+ท้าย, แบบ 2 เฉลี่ย/วิเคราะห์ตลอดทั้งสาย, แบบ 3 ผสมผสาน) พร้อมทำ Visualization ของคะแนน แสดง Class Distribution และปรับเกณฑ์ Threshold ให้เสถียรยิ่งขึ้น (อ.ทัศนวรรณ & อ.สุนีย์)
 
-## Phase 4: Web Application Prototype & Dashboard [Next Focus]
-- [ ] **Backend (FastAPI/Flask) - ธนากร:**
-  - [ ] API Endpoint สำหรับอัปโหลดไฟล์เสียงบทสนทนา (.wav, .mp3)
-  - [ ] Pipeline Worker: Preprocessing (16kHz Mono) -> Diarization -> Wav2Vec2 Sliding Window -> Rating Engine
-  - [ ] API Endpoint ส่งผลลัพธ์ JSON (Timestamps, Valence curve, KPI Scores, Critical Segments)
-- [ ] **Frontend & Dashboard (React/HTML5) - ฉัตรมงคล:**
-  - [ ] หน้า Upload Call Audio
-  - [ ] หน้า Agent Performance Overview (Service Score, Status, Summary Stats)
-  - [ ] แดชบอร์ดแสดงผลกราฟเส้นคู่ขนาน (Interactive Dual-Track Emotion Timeline)
-  - [ ] เครื่องเล่นเสียงคู่กับกราฟ + Critical Incident Highlighting (คลิกข้ามไปฟังจุดที่อารมณ์หลุดตามช่วงเวลาบนกราฟได้ทันที)
+## ระยะที่ 4: เว็บแอปพลิเคชันต้นแบบและแดชบอร์ด [โฟกัสถัดไป]
+- [ ] **ฝั่ง Backend (FastAPI + SQLite) - ธนากร:**
+  - [ ] API Endpoint สำหรับอัปโหลดไฟล์เสียงบทสนทนา (.wav, .mp3, .flac, .m4a) พร้อมคิวงานแบบ Async Polling
+  - [ ] Pipeline Worker: เตรียมเสียง 16kHz → เลือกเส้นทาง Stereo/Mono (Diarization + Role Assignment) → Wav2Vec2 Sliding Window + EMA → Rating Engine
+  - [ ] API Endpoint ส่งผลลัพธ์ JSON (Timestamps, เส้น Valence Raw/MA/EMA, คะแนน 3 สูตร, Class Distribution, จุดวิกฤต) + HTTP Range Audio Stream + Swap Roles
+- [ ] **ฝั่ง Frontend & Dashboard (React) - ฉัตรมงคล:**
+  - [ ] หน้าอัปโหลดเสียงสนทนา (รองรับ Stereo/Mono และตัวเลือก Force-Mono)
+  - [ ] หน้าภาพรวมคะแนนและเทียบสูตร 3 แบบ (พร้อม Class Distribution และปุ่ม Swap Roles)
+  - [ ] แดชบอร์ดแสดงผลกราฟเส้นคู่ขนาน (Interactive Dual-Track Emotion Timeline สลับ Raw/MA/EMA)
+  - [ ] เครื่องเล่นเสียงซิงก์กับกราฟ + ไฮไลต์จุดวิกฤต (คลิกข้ามไปฟังช่วงเวลาที่อารมณ์หลุดบนกราฟได้ทันที)
 
-## Phase 5: Documentation & Presentation (Project 2 Schedule)
+## ระยะที่ 5: เอกสารและกำหนดการสอบ Project 2
 - [x] จัดทำเอกสารข้อเสนอโครงงาน `CS02D-V1.4` และ `CS02S` และสอบผ่าน Project 1
 - [x] ปรึกษาและรับคำแนะนำจากอาจารย์ที่ปรึกษา (ผศ.ดร.วีณาวดี ม่วงอ้น)
 - [ ] **2026-12-29**: ส่งคำร้อง + เอกสารสอบ Midway Project 2 (`CS03S/D`)
@@ -51,7 +51,10 @@
 - [ ] **2027-03-15 – 2027-03-21**: สอบ Final Project 2 (กลุ่มดอกเข็ม)
 - [ ] **2027-05-03**: วันสุดท้ายส่งเล่มรายงานปริญญานิพนธ์ฉบับสมบูรณ์ (`CS05D`)
 
-## Related Notes
-- [[Context|Codebase & Context Map]]
-- [[Feedback|Feedback & Next Direction]]
-- [[plan|Plan]]
+## บันทึกที่เกี่ยวข้อง
+- [[Requirements|ข้อกำหนดและขอบเขต Project 2]]
+- [[References-and-Scoring-Rubric|งานวิจัยอ้างอิงและเกณฑ์ Rubric]]
+- [[Labeling-Web-Spec|โครงร่างเว็บติดป้าย (Labeling Web)]]
+- [[Context|โครงสร้างโค้ดและบริบทโครงงาน]]
+- [[Feedback|ฟีดแบ็กกรรมการและทิศทาง Project 2]]
+- [[plan|แผนงานโครงการ]]

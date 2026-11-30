@@ -1,8 +1,8 @@
 # แผนงานโครงการ: ระบบ AI วิเคราะห์คุณภาพการทำงานของพนักงาน Call Center
 
-> **Thai Call Center Speech Analytics System**
-> ระบบใช้ Speech Emotion Recognition + Speaker Diarization เพื่อวิเคราะห์ Interaction ระหว่าง Customer กับ Agent และประเมินคุณภาพการรับสายของ Agent
-> **Current Stage (2026-11-30):** Project 1 ผ่านแล้ว (2026-09-21) → เริ่ม **Project 2** (เป้าหมายถัดไป: ส่ง `CS03S/D` วันที่ `2026-12-29` | สอบ Midway `2027-01-04–10` | สอบ Final `2027-03-15–21`)
+> **ระบบวิเคราะห์อารมณ์และประเมินคุณภาพสายสนทนา Call Center ภาษาไทย**
+> ใช้ Speech Emotion Recognition + Speaker Diarization วิเคราะห์ปฏิสัมพันธ์ระหว่างลูกค้ากับพนักงานตลอดสาย เพื่อประเมินคุณภาพการให้บริการ
+> **สถานะปัจจุบัน (2026-11-30):** Project 1 ผ่านแล้ว (2026-09-21) → เริ่ม **Project 2** (ส่ง `CS03S/D` วันที่ `2026-12-29` | สอบ Midway `2027-01-04–10` | สอบ Final `2027-03-15–21`)
 
 ## ภาพรวมสถาปัตยกรรม (Architecture Overview)
 
@@ -70,7 +70,8 @@
 - [ ] แสดงผลลัพธ์จากการวิเคราะห์ทั้งหมดในหน้าเดียว (Emotion Timeline คู่ขนาน + Performance Score + Summary)
 - [ ] แสดงเสียงสนทนาคู่กับกราฟให้กดฟังเทียบช่วงเวลา/จุดวิกฤตได้ (ตามข้อเสนอแนะกรรมการ)
 
-## Related Notes
-- [[Context|Codebase & Context Map]]
-- [[Feedback|Feedback & Next Direction]]
-- [[Todo|Todo]]
+## บันทึกที่เกี่ยวข้อง
+- [[Requirements|ข้อกำหนดและขอบเขต Project 2]]
+- [[Context|โครงสร้างโค้ดและบริบทโครงงาน]]
+- [[Feedback|ฟีดแบ็กกรรมการและทิศทาง Project 2]]
+- [[Todo|รายการงาน (Todo)]]
