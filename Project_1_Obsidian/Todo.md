@@ -1,4 +1,6 @@
-# Project 1: Call Center Speech Emotion Analysis & Service Rating
+# Project Thesis (`BSCS69T1-13`): Call Center Speech Emotion Analysis & Service Rating
+
+> **สถานะปัจจุบัน (อัปเดต 2026-11-30)**: สอบข้อเสนอ **Project 1 ผ่านแล้ว** (2026-09-21) — กำลังดำเนินการ **Project 2** (ช่วงกลางทาง–ครึ่งหลัง เน้นปรับเกณฑ์วัดผล dataset ที่ชัดเจน และ Web Dashboard)
 
 ## Phase 1: Speech Emotion Recognition (SER) [Completed]
 - [x] ดาวน์โหลดและจัดโครงสร้าง ThaiSER Dataset (5 อารมณ์: Angry, Frustrated, Happy, Neutral, Sad)
@@ -14,15 +16,18 @@
 - [x] สกัดค่า Continuous Valence จาก Softmax Probabilities
 - [x] ทดสอบ Pipeline บนไฟล์สนทนาจริง (`call_1`, `call_2`) ใน `evaluate_call_center_real.py`
 - [ ] พัฒนาระบบ Role Assignment อัตโนมัติ (ตรวจจับท่อนทักทายเปิดสายของ Agent เพื่อระบุตัวตนคู่สนทนาบน Mono Audio)
+- [ ] ทดสอบและเปรียบเทียบกับ dataset ตัวอื่นที่มี ground truth label เป็นผลเฉลย และทดลองจัดทำ label เองบนชุดข้อมูลที่ไม่มี label (อ.ทัศนวรรณ & อ.สุนีย์)
 
-## Phase 3: Service Rating Engine & Analytics [Completed / Refinement]
-- [x] ออกแบบสูตรคำนวณคะแนนการบริการ (Agent Baseline Stability + Customer De-escalation Bonus)
+## Phase 3: Service Rating Engine & Analytics [Prototype / Project 2 Priority]
+- [x] ออกแบบสูตรคำนวณคะแนนการบริการเบื้องต้น (Agent Baseline Stability + Customer De-escalation Bonus)
 - [x] พัฒนาระบบแบ่งช่วงบทสนทนา 3 ระยะ (Initial, Mid, Final) และวัด Emotion Trajectory
-- [x] พัฒนากราฟิกสรุปผลระดับ Presentation:
+- [x] พัฒนากราฟิกสรุปผล (`generate_call_center_graphs.py`):
   - Graph 1: Dual-Track Emotion Timeline (Customer vs Agent)
   - Graph 2: Phase Shift & Trajectory Comparison
   - Graph 3: QA Service Score Card (0–5 ดาว) & Customer Emotion Distribution Pie Chart
-- [ ] ปรับเกณฑ์ Threshold การตัดคะแนนความหงุดหงิด/โกรธ และโบนัสคลี่คลายอารมณ์ให้เสถียรยิ่งขึ้น
+- [ ] ทบทวนและสรุป Requirements + ที่มาเหตุผลการคำนวณคะแนนให้ชัดเจนและแน่นขึ้น
+- [ ] หางานวิจัย/ข้อมูลทางวิชาการมาสนับสนุนเกณฑ์การวัดผลและให้คะแนนพนักงาน (อ.สุนีย์)
+- [ ] ทดลองสูตรให้คะแนนหลายรูปแบบ (แบบ 1 ต้น+ท้าย, แบบ 2 เฉลี่ย) พร้อมทำ Visualization ของคะแนน แสดง Class Distribution และปรับเกณฑ์ Threshold ให้เสถียรยิ่งขึ้น (อ.ทัศนวรรณ & อ.สุนีย์)
 
 ## Phase 4: Web Application Prototype & Dashboard [Next Focus]
 - [ ] **Backend (FastAPI/Flask) - ธนากร:**
@@ -33,10 +38,18 @@
   - [ ] หน้า Upload Call Audio
   - [ ] หน้า Agent Performance Overview (Service Score, Status, Summary Stats)
   - [ ] แดชบอร์ดแสดงผลกราฟเส้นคู่ขนาน (Interactive Dual-Track Emotion Timeline)
-  - [ ] เครื่องเล่นเสียงพร้อม Critical Incident Highlighting (คลิกข้ามไปฟังจุดที่อารมณ์หลุดได้ทันที)
+  - [ ] เครื่องเล่นเสียงคู่กับกราฟ + Critical Incident Highlighting (คลิกข้ามไปฟังจุดที่อารมณ์หลุดตามช่วงเวลาบนกราฟได้ทันที)
 
-## Phase 5: Documentation & Presentation
-- [x] จัดทำเอกสารข้อเสนอโครงงาน CS02D-V1.4 และ CS02S
+## Phase 5: Documentation & Presentation (Project 2 Schedule)
+- [x] จัดทำเอกสารข้อเสนอโครงงาน `CS02D-V1.4` และ `CS02S` และสอบผ่าน Project 1
 - [x] ปรึกษาและรับคำแนะนำจากอาจารย์ที่ปรึกษา (ผศ.ดร.วีณาวดี ม่วงอ้น)
-- [ ] เตรียมสไลด์นำเสนอความคืบหน้าโครงงาน (ใช้วิเคราะห์กราฟจริงจาก Call 1 และ Call 2)
-- [ ] จัดทำเล่มรายงานปริญญานิพนธ์ฉบับสมบูรณ์ (ตามกำหนดการ ต.ค. 2569)
+- [ ] **2026-12-29**: ส่งคำร้อง + เอกสารสอบ Midway Project 2 (`CS03S/D`)
+- [ ] **2027-01-04 – 2027-01-10**: สอบ Midway Project 2 (กลุ่มดอกเข็ม)
+- [ ] **2027-03-10**: ส่งคำร้อง + เอกสารสอบ Final Project 2 (`CS04S/D`)
+- [ ] **2027-03-15 – 2027-03-21**: สอบ Final Project 2 (กลุ่มดอกเข็ม)
+- [ ] **2027-05-03**: วันสุดท้ายส่งเล่มรายงานปริญญานิพนธ์ฉบับสมบูรณ์ (`CS05D`)
+
+## Related Notes
+- [[Context|Codebase & Context Map]]
+- [[Feedback|Feedback & Next Direction]]
+- [[plan|Plan]]

@@ -1,11 +1,13 @@
+import argparse
+import os
 import torch
+from dotenv import load_dotenv
 from pyannote.audio import Pipeline
 
-import os
-from dotenv import load_dotenv
-
-load_dotenv(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), ".env"))
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+load_dotenv(os.path.join(PROJECT_ROOT, ".env"))
 HF_TOKEN = os.environ["HF_TOKEN"]
+DEFAULT_AUDIO_PATH = os.path.join(PROJECT_ROOT, "Dataset", "ThaiH2H", "mixed_audio", "1_mixed.wav")
 
 def run_diarization(audio_path):
     print(f"Loading pyannote pipeline... (This might take a while for the first time)")
@@ -30,5 +32,7 @@ def run_diarization(audio_path):
     return annotation
 
 if __name__ == "__main__":
-    test_audio = "/home/naslia/Study/Project1/Code/Dataset/ThaiH2H/mixed_audio/1_mixed.wav"
-    run_diarization(test_audio)
+    parser = argparse.ArgumentParser(description="Run pyannote speaker diarization on a mixed call audio file.")
+    parser.add_argument("--audio_path", default=DEFAULT_AUDIO_PATH, help="Path to input audio file")
+    args = parser.parse_args()
+    run_diarization(args.audio_path)
