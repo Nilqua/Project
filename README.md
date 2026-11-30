@@ -3,6 +3,11 @@
 ระบบวิเคราะห์อารมณ์จากเสียงสนทนาใน Call Center โดยใช้ Deep Learning
 แยกเสียงพนักงานกับลูกค้าออกจากกัน แล้ววิเคราะห์อารมณ์ตลอดสาย เพื่อประเมินคุณภาพการบริการ
 
+## Current Stage (Project 2 — 2/2569)
+
+- **สถานะปัจจุบัน:** ผ่านสอบข้อเสนอ **Project 1** แล้ว (`2026-09-21`) — เริ่มพัฒนา **Project 2** (ส่งคำร้อง + เอกสาร Midway `CS03S/D` วันที่ `2026-12-29` | สอบ Midway `2027-01-04 – 2027-01-10` | สอบ Final `2027-03-15 – 2027-03-21`)
+- **โฟกัสหลักรอบนี้ (ตามข้อเสนอแนะกรรมการ):** Ground-truth dataset + majority-vote self-labeling, EMA smoothing & Role Assignment, สูตรให้คะแนนหลายแบบ (ต้น+ท้าย vs เฉลี่ย/ทั้งสาย) พร้อมงานวิจัยรองรับ + Score Visualization + Class Distribution, และ Web Dashboard ที่มีเครื่องเล่นเสียงคู่กราฟ
+
 ## Project Structure
 
 ```
@@ -70,7 +75,7 @@ python scripts/data_prep/organize_thaiser.py
 ### 3. เทรนโมเดลจับอารมณ์
 
 ```bash
-# Baseline CNN (default: both subsets, 50 epochs)
+# Baseline CNN (default: both subsets, 10 epochs)
 python scripts/training/train_cnn.py
 
 # CNN เฉพาะ subset + กำหนด epochs
@@ -120,10 +125,11 @@ python scripts/data_prep/diarize_audio.py --audio_path Dataset/ThaiH2H/mixed_aud
 
 ### 6. วิเคราะห์สายสนทนาจริงและประเมินคุณภาพการบริการ (Phase 2 & 3)
 
-วิเคราะห์เสียงสนทนาจริงจากชุดข้อมูล `Dataset/h2h_labeling/` คำนวณ Continuous Valence ด้วยเทคนิค Sliding Window (Window 4.0s, Hop 1.0s) และสร้างกราฟ QA 3 รูปแบบ (Dual-Track Timeline, Phase Shift, Service Score Card):
+วิเคราะห์เสียงสนทนาจริงจากชุดข้อมูล `Dataset/h2h_labeling/` (default checkpoint: `Models/best_wav2vec_both.pt`) คำนวณ Continuous Valence ด้วยเทคนิค Sliding Window (Window 4.0s, Hop 1.0s) และสร้างกราฟ QA 3 รูปแบบ (Dual-Track Timeline, Phase Shift, Service Score Card):
 
 ```bash
 python scripts/evaluation/evaluate_call_center_real.py --call_id 1
+# กำหนดพาธเองได้ผ่าน --model_path, --labeling_dir, --output_dir
 ```
 
 ผลลัพธ์กราฟจะถูกบันทึกใน `outputs/real_calls/`

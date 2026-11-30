@@ -1,6 +1,6 @@
 # Project Thesis (`BSCS69T1-13`): Call Center Speech Emotion Analysis & Service Rating
 
-> **สถานะปัจจุบัน (อัปเดต 2026-11-30)**: สอบข้อเสนอ **Project 1 ผ่านแล้ว** (2026-09-21) — กำลังดำเนินการ **Project 2** (ช่วงกลางทาง–ครึ่งหลัง เน้นปรับเกณฑ์วัดผล dataset ที่ชัดเจน และ Web Dashboard)
+> **Stage: Project 2 Kickoff (อัปเดต 2026-11-30)**: สอบข้อเสนอ **Project 1 ผ่านแล้ว** (2026-09-21) — จัดระเบียบโค้ดเบสและรวมฟีดแบ็กพร้อมเริ่ม **Project 2** (ส่ง `CS03S/D` 29 ธ.ค. | สอบ Midway 4–10 ม.ค. | สอบ Final 15–21 มี.ค.)
 
 ## Phase 1: Speech Emotion Recognition (SER) [Completed]
 - [x] ดาวน์โหลดและจัดโครงสร้าง ThaiSER Dataset (5 อารมณ์: Angry, Frustrated, Happy, Neutral, Sad)
@@ -15,19 +15,21 @@
 - [x] พัฒนาเทคนิค Sliding Window (Window 4.0s, Hop 1.0s) พร้อม Batch Inference บน GPU
 - [x] สกัดค่า Continuous Valence จาก Softmax Probabilities
 - [x] ทดสอบ Pipeline บนไฟล์สนทนาจริง (`call_1`, `call_2`) ใน `evaluate_call_center_real.py`
+- [x] จัดระเบียบโครงสร้างโค้ด สคริปต์ และผลลัพธ์สำหรับเริ่ม Project 2 (แยกสคริปต์เก่าเข้า `scripts/archive/`, ลบ hardcoded paths, อัปเดต default checkpoint เป็น `best_wav2vec_both.pt`)
 - [ ] พัฒนาระบบ Role Assignment อัตโนมัติ (ตรวจจับท่อนทักทายเปิดสายของ Agent เพื่อระบุตัวตนคู่สนทนาบน Mono Audio)
-- [ ] ทดสอบและเปรียบเทียบกับ dataset ตัวอื่นที่มี ground truth label เป็นผลเฉลย และทดลองจัดทำ label เองบนชุดข้อมูลที่ไม่มี label (อ.ทัศนวรรณ & อ.สุนีย์)
+- [ ] ทดลองใช้ EMA (Exponential Moving Average) เกลี่ยเส้นอารมณ์บน Sliding Window แทน Moving Average เดิม
+- [ ] ทดสอบและเปรียบเทียบกับ dataset ตัวอื่นที่มี ground truth label เป็นผลเฉลย และทดลองจัดทำ label เองแบบ majority vote หลายผู้ประเมินบนชุดข้อมูลที่ไม่มี label (อ.ทัศนวรรณ & อ.สุนีย์)
 
 ## Phase 3: Service Rating Engine & Analytics [Prototype / Project 2 Priority]
 - [x] ออกแบบสูตรคำนวณคะแนนการบริการเบื้องต้น (Agent Baseline Stability + Customer De-escalation Bonus)
 - [x] พัฒนาระบบแบ่งช่วงบทสนทนา 3 ระยะ (Initial, Mid, Final) และวัด Emotion Trajectory
-- [x] พัฒนากราฟิกสรุปผล (`generate_call_center_graphs.py`):
+- [x] พัฒนากราฟิกสรุปผล (`evaluate_call_center_real.py` -> `outputs/real_calls/`, โดยย้ายสคริปต์กราฟจำลองเดิมไปไว้ใน `scripts/archive/generate_call_center_graphs.py`):
   - Graph 1: Dual-Track Emotion Timeline (Customer vs Agent)
   - Graph 2: Phase Shift & Trajectory Comparison
   - Graph 3: QA Service Score Card (0–5 ดาว) & Customer Emotion Distribution Pie Chart
 - [ ] ทบทวนและสรุป Requirements + ที่มาเหตุผลการคำนวณคะแนนให้ชัดเจนและแน่นขึ้น
 - [ ] หางานวิจัย/ข้อมูลทางวิชาการมาสนับสนุนเกณฑ์การวัดผลและให้คะแนนพนักงาน (อ.สุนีย์)
-- [ ] ทดลองสูตรให้คะแนนหลายรูปแบบ (แบบ 1 ต้น+ท้าย, แบบ 2 เฉลี่ย) พร้อมทำ Visualization ของคะแนน แสดง Class Distribution และปรับเกณฑ์ Threshold ให้เสถียรยิ่งขึ้น (อ.ทัศนวรรณ & อ.สุนีย์)
+- [ ] ทดลองสูตรให้คะแนนหลายรูปแบบ (แบบ 1 ต้น+ท้าย, แบบ 2 เฉลี่ย/วิเคราะห์ตลอดทั้งสาย) พร้อมทำ Visualization ของคะแนน แสดง Class Distribution และปรับเกณฑ์ Threshold ให้เสถียรยิ่งขึ้น (อ.ทัศนวรรณ & อ.สุนีย์)
 
 ## Phase 4: Web Application Prototype & Dashboard [Next Focus]
 - [ ] **Backend (FastAPI/Flask) - ธนากร:**
