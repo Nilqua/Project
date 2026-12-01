@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SER Labeling — Thai-H2H</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link id="matugen-theme" rel="stylesheet" href="/api/theme.css" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="canvas">
+    <!-- ================================================================
+         LOGIN GATE (Single Personal Access Code)
+         ================================================================ -->
+    <section id="login-gate" class="login-gate" aria-labelledby="login-title">
+      <div class="login-gate__topbar">
+        <button
+          type="button"
+          id="btn-login-theme"
+          class="circle-btn"
+          aria-label="Toggle dark and light theme"
+          title="สลับธีม Dark / Light"
+        >
+          <svg class="icon theme-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="4.5"></line>
+            <line x1="12" y1="19.5" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="6.7" y2="6.7"></line>
+            <line x1="17.3" y1="17.3" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="4.5" y2="12"></line>
+            <line x1="19.5" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="6.7" y2="17.3"></line>
+            <line x1="17.3" y1="6.7" x2="19.07" y2="4.93"></line>
+          </svg>
+          <svg class="icon theme-moon hidden" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <article class="bento-card card--ink login-card">
+        <div class="login-card__brand">
+          <span class="brand__mark-wrap brand__mark-wrap--ink" aria-hidden="true">
+            <svg class="brand__mark" viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+              <line x1="5" y1="9" x2="5" y2="15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></line>
+              <line x1="9.5" y1="5.5" x2="9.5" y2="18.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></line>
+              <line x1="14" y1="7.5" x2="14" y2="16.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></line>
+              <circle cx="18.5" cy="12" r="2.2" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <div class="brand__copy">
+            <span class="login-card__title" id="login-title">SER Labeling</span>
+            <span class="login-card__sub">Thai-H2H Speech Emotion &amp; Quality Annotation</span>
+          </div>
+        </div>
+
+        <p class="login-card__desc">
+          กรอกรหัสผู้ใช้งาน (Access Code) ที่ได้รับเพื่อเข้าสู่หน้าติดป้ายกำกับอารมณ์เสียงสนทนา
+        </p>
+
+        <form id="login-form" class="login-form" novalidate>
+          <div class="form-field">
+            <label class="form-label form-label--ink" for="login-code-input">Access Code</label>
+            <input
+              id="login-code-input"
+              class="form-input form-input--ink mono"
+              type="text"
+              autocomplete="one-time-code"
+              autocapitalize="characters"
+              spellcheck="false"
+              placeholder="SER-XXXX-XXXX"
+              required
+            />
+          </div>
+
+          <div id="login-error" class="form-error hidden" role="alert"></div>
+
+          <button type="submit" id="btn-login-submit" class="btn btn--pop login-submit magnetic">
+            <span>เข้าสู่ระบบ</span>
+          </button>
+        </form>
+
+        <div class="login-card__foot">
+          <span class="login-card__hint">15 Calls · 6 Emotion Classes · Call-Level QA</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================================================================
+         AUTHENTICATED APP SHELL
+         ================================================================ -->
+    <div id="app-shell" class="app-shell hidden">
+      <header class="topbar" role="banner">
+        <div class="topbar__inner">
+          <div class="brand">
+            <span class="brand__mark-wrap" aria-hidden="true">
+              <svg class="brand__mark" viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+                <line x1="5" y1="9" x2="5" y2="15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></line>
+                <line x1="9.5" y1="5.5" x2="9.5" y2="18.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></line>
+                <line x1="14" y1="7.5" x2="14" y2="16.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></line>
+                <circle cx="18.5" cy="12" r="2.2" fill="currentColor"></circle>
+              </svg>
+            </span>
+            <div class="brand__copy">
+              <div class="brand__title-row">
+                <span class="brand__title">SER Labeling</span>
+                <span id="user-badge-pill" class="summary-pill tnum">
+                  <span class="status-dot is-running" aria-hidden="true"></span>
+                  <span id="topbar-user-name">--</span>
+                </span>
+              </div>
+              <div class="brand__meta">
+                <span>Thai-H2H</span>
+                <span class="meta-sep" aria-hidden="true"></span>
+                <span id="topbar-user-hint" class="mono">--</span>
+              </div>
+            </div>
+          </div>
+
+          <nav id="top-nav" class="seg top-nav" aria-label="Primary navigation">
+            <span id="top-nav-thumb" class="seg__thumb" aria-hidden="true"></span>
+            <button type="button" class="seg__btn is-active" data-view="calls" aria-current="page">
+              <svg class="icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              </svg>
+              <span>Calls</span>
+              <span id="nav-calls-badge" class="nav-badge tnum">0/15</span>
+            </button>
+            <button type="button" class="seg__btn" data-view="label">
+              <svg class="icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+              </svg>
+              <span>Label</span>
+            </button>
+            <button type="button" id="top-nav-admin" class="seg__btn hidden" data-view="admin">
+              <svg class="icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+              <span>Admin</span>
+            </button>
+          </nav>
+
+          <div class="topbar__actions">
+            <button
+              type="button"
+              id="btn-calibration"
+              class="circle-btn"
+              aria-label="เปิดคู่มือเกณฑ์อารมณ์ (Calibration Guide)"
+              title="คู่มือเกณฑ์อารมณ์ (?)"
+            >
+              <span class="help-q">?</span>
+            </button>
+
+            <button
+              type="button"
+              id="btn-theme"
+              class="circle-btn"
+              aria-label="Toggle dark and light theme"
+              title="สลับธีม Dark / Light"
+            >
+              <svg id="theme-icon-sun" class="icon theme-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <line x1="12" y1="2" x2="12" y2="4.5"></line>
+                <line x1="12" y1="19.5" x2="12" y2="22"></line>
+                <line x1="4.93" y1="4.93" x2="6.7" y2="6.7"></line>
+                <line x1="17.3" y1="17.3" x2="19.07" y2="19.07"></line>
+                <line x1="2" y1="12" x2="4.5" y2="12"></line>
+                <line x1="19.5" y1="12" x2="22" y2="12"></line>
+                <line x1="4.93" y1="19.07" x2="6.7" y2="17.3"></line>
+                <line x1="17.3" y1="6.7" x2="19.07" y2="4.93"></line>
+              </svg>
+              <svg id="theme-icon-moon" class="icon theme-moon hidden" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              id="btn-logout"
+              class="btn btn--ghost btn--sm"
+              aria-label="ออกจากระบบ"
+              title="ออกจากระบบ"
+            >
+              <svg class="icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+              </svg>
+              <span class="logout-label">ออก</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-container" id="main-content">
+        <!-- ================================================================
+             VIEW 1: CALLS DASHBOARD
+             ================================================================ -->
+        <section id="view-calls" class="view-pane" aria-labelledby="heading-calls">
+          <div class="page-head">
+            <div class="page-head__left">
+              <h1 id="heading-calls" class="page-title">Calls Dashboard</h1>
+              <p id="calls-subtitle" class="page-subtitle tnum">เลือกสายสนทนาเพื่อเริ่มหรือทำต่อ</p>
+            </div>
+            <div class="page-head__right page-head__right--wrap">
+              <div id="calls-filter-seg" class="seg seg--compact" role="group" aria-label="กรองสถานะสายสนทนา">
+                <span class="seg__thumb" aria-hidden="true"></span>
+                <button type="button" class="seg__btn is-active" data-calls-filter="all">ทั้งหมด</button>
+                <button type="button" class="seg__btn" data-calls-filter="pending">ยังไม่เสร็จ</button>
+                <button type="button" class="seg__btn" data-calls-filter="done">เสร็จแล้ว</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-strip">
+            <article class="bento-card card--ink kpi-card kpi-card--hero">
+              <div class="kpi-card__head">
+                <span class="kpi-card__label">Completed Calls</span>
+                <span id="kpi-calls-pct" class="kpi-pill tnum">0%</span>
+              </div>
+              <div class="kpi-card__value-row">
+                <span id="kpi-calls-val" class="kpi-card__value tnum">0 / 0</span>
+              </div>
+              <div class="kpi-card__foot">
+                <span id="kpi-calls-sub" class="kpi-card__meta tnum">ประเมินท้ายสายแล้ว 0 สาย</span>
+              </div>
+            </article>
+
+            <article class="bento-card kpi-card">
+              <div class="kpi-card__head">
+                <span class="kpi-card__label">Labeled Turns</span>
+              </div>
+              <div class="kpi-card__value-row">
+                <span id="kpi-turns-val" class="kpi-card__value tnum">0 / 0</span>
+              </div>
+              <div class="kpi-card__foot">
+                <span id="kpi-turns-sub" class="kpi-card__meta tnum">0% ของท่อนเสียงทั้งหมด</span>
+              </div>
+            </article>
+
+            <article class="bento-card kpi-card">
+              <div class="kpi-card__head">
+                <span class="kpi-card__label">Remaining Turns</span>
+              </div>
+              <div class="kpi-card__value-row">
+                <span id="kpi-remaining-val" class="kpi-card__value tnum">0</span>
+              </div>
+              <div class="kpi-card__foot">
+                <span id="kpi-remaining-sub" class="kpi-card__meta">ท่อนเสียงที่รอติดป้าย</span>
+              </div>
+            </article>
+
+            <article class="bento-card kpi-card">
+              <div class="kpi-card__head">
+                <span class="kpi-card__label">Annotator</span>
+                <span id="kpi-role-pill" class="kpi-hint">--</span>
+              </div>
+              <div class="kpi-card__value-row">
+                <span id="kpi-user-val" class="kpi-card__value kpi-card__value--name truncate">--</span>
+              </div>
+              <div class="kpi-card__foot">
+                <span id="kpi-user-sub" class="kpi-card__meta mono">--</span>
+              </div>
+            </article>
+          </div>
+
+          <div id="calls-grid" class="calls-grid" aria-live="polite"></div>
+          <div id="calls-empty" class="bento-card empty-state hidden">
+            <p class="empty-state__title">ไม่พบสายสนทนาในตัวกรองนี้</p>
+            <p class="empty-state__sub">ลองสลับตัวกรองเป็น "ทั้งหมด" เพื่อดูทั้ง 15 สาย</p>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             VIEW 2: LABELING WORKSPACE
+             ================================================================ -->
+        <section id="view-label" class="view-pane hidden" aria-labelledby="heading-label">
+          <div class="page-head">
+            <div class="page-head__left">
+              <h1 id="heading-label" class="page-title tnum">Label Workspace</h1>
+              <p id="label-call-subtitle" class="page-subtitle tnum">เลือกสายสนทนาจากหน้า Calls เพื่อเริ่มต้น</p>
+            </div>
+            <div class="page-head__right page-head__right--wrap">
+              <button type="button" id="btn-back-calls" class="btn btn--ghost btn--sm">
+                <span>กลับหน้า Calls</span>
+              </button>
+              <button type="button" id="btn-toggle-drawer" class="btn btn--tonal btn--sm" aria-expanded="false">
+                <span>รายการท่อนเสียง</span>
+                <span id="drawer-count-badge" class="nav-badge tnum">0</span>
+              </button>
+              <button type="button" id="btn-open-rating" class="btn btn--pop btn--sm magnetic">
+                <span>ประเมินท้ายสาย (QA)</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="label-empty-state" class="bento-card empty-state">
+            <p class="empty-state__title">ยังไม่ได้เลือกสายสนทนา</p>
+            <p class="empty-state__sub">กรุณาเลือกสายสนทนาจากหน้า Calls Dashboard เพื่อเริ่มฟังและติดป้ายกำกับ</p>
+            <div class="empty-state__actions">
+              <button type="button" id="btn-empty-go-calls" class="btn btn--pop magnetic">ไปหน้า Calls</button>
+            </div>
+          </div>
+
+          <div id="label-workspace" class="label-layout hidden">
+            <div class="label-main">
+              <!-- Player & Context Card -->
+              <article class="bento-card label-player-card">
+                <div class="turn-header">
+                  <div class="turn-header__left">
+                    <span id="turn-counter-pill" class="turn-counter tnum">Turn 1 / 1</span>
+                    <span id="turn-speaker-badge" class="speaker-badge">ลูกค้า (Customer)</span>
+                    <span id="turn-time-pill" class="chip mono tnum">00:00.0 – 00:00.0</span>
+                  </div>
+                  <div class="turn-header__right">
+                    <span id="turn-saved-badge" class="status-badge">ยังไม่บันทึก</span>
+                  </div>
+                </div>
+
+                <!-- Previous Turn Context -->
+                <div id="prev-turn-box" class="prev-turn-box hidden">
+                  <div class="prev-turn-box__row">
+                    <div class="prev-turn-box__info">
+                      <span class="prev-turn-box__label">ท่อนก่อนหน้า</span>
+                      <span id="prev-turn-meta" class="prev-turn-box__meta tnum">--</span>
+                    </div>
+                    <button type="button" id="btn-play-prev" class="btn btn--tonal btn--xs">
+                      <svg class="icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="6 4.5 19 12 6 19.5 6 4.5"></polygon>
+                      </svg>
+                      <span>ฟังท่อนก่อนหน้า</span>
+                    </button>
+                  </div>
+                  <audio id="prev-audio" class="prev-audio hidden" controls preload="none"></audio>
+                </div>
+
+                <!-- Main Audio Player -->
+                <div class="main-audio-wrap">
+                  <audio id="turn-audio" class="turn-audio" controls preload="metadata"></audio>
+                </div>
+
+                <!-- Quality Guard Meter -->
+                <div id="quality-guard-box" class="guard-box">
+                  <div class="guard-box__top">
+                    <span id="guard-status-text" class="guard-box__text tnum">ฟังอย่างน้อย 50% เพื่อปลดล็อกปุ่มเลือกอารมณ์</span>
+                    <span id="guard-pct-text" class="guard-box__pct mono tnum">0%</span>
+                  </div>
+                  <div class="meter-bar-track">
+                    <div id="guard-meter-fill" class="meter-bar-fill"></div>
+                  </div>
+                </div>
+
+                <!-- Transcript Toggle (Hidden by default) -->
+                <div class="transcript-section">
+                  <button
+                    type="button"
+                    id="btn-toggle-transcript"
+                    class="btn btn--ghost btn--sm"
+                    aria-expanded="false"
+                  >
+                    <span>แสดงข้อความ (Transcript)</span>
+                  </button>
+                  <div id="transcript-box" class="transcript-box hidden">
+                    <p id="transcript-text" class="transcript-text selectable"></p>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 6 Emotion Buttons Card -->
+              <article class="bento-card emotion-card">
+                <div class="card-head">
+                  <div>
+                    <h2 class="card-title">เลือกอารมณ์ของท่อนเสียง</h2>
+                    <p class="card-subtitle">คลิกเลือกเพื่อบันทึกอัตโนมัติ (คีย์ลัด 1–6 · Space เล่น/หยุด · ←/→ เปลี่ยนท่อน)</p>
+                  </div>
+                </div>
+
+                <div id="emotion-grid" class="emotion-grid" role="group" aria-label="Emotion choices"></div>
+
+                <div class="turn-nav-foot">
+                  <button type="button" id="btn-prev-turn" class="btn btn--tonal">
+                    <span>ก่อนหน้า</span>
+                    <kbd class="kbd-chip">←</kbd>
+                  </button>
+                  <div class="turn-nav-foot__right">
+                    <button type="button" id="btn-next-turn" class="btn btn--pop magnetic">
+                      <span id="btn-next-turn-label">ท่อนถัดไป</span>
+                      <kbd class="kbd-chip kbd-chip--pop">→</kbd>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Collapsible Segment Timeline Drawer -->
+            <aside id="segment-drawer" class="bento-card timeline-card is-collapsed" aria-label="Segment timeline">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">รายการท่อนเสียง</h2>
+                  <p id="timeline-subtitle" class="card-subtitle tnum">0 / 0 ท่อน</p>
+                </div>
+                <button type="button" id="btn-close-drawer" class="circle-btn circle-btn--sm" aria-label="ปิดรายการท่อนเสียง">
+                  <svg class="icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                  </svg>
+                </button>
+              </div>
+              <div id="segment-timeline-list" class="timeline-list"></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             VIEW 3: ADMIN OVERVIEW (admin only)
+             ================================================================ -->
+        <section id="view-admin" class="view-pane hidden" aria-labelledby="heading-admin">
+          <div class="page-head">
+            <div class="page-head__left">
+              <h1 id="heading-admin" class="page-title">Admin Overview</h1>
+              <p id="admin-subtitle" class="page-subtitle tnum">จัดการผู้ติดป้ายกำกับ ความสอดคล้องของข้อมูล (IAA) และส่งออกผล</p>
+            </div>
+            <div class="page-head__right page-head__right--wrap">
+              <a href="/api/admin/export.csv?type=segments" class="btn btn--tonal btn--sm" download="segments_export.csv">
+                <span>Export CSV (Segments)</span>
+              </a>
+              <a href="/api/admin/export.csv?type=ratings" class="btn btn--tonal btn--sm" download="ratings_export.csv">
+                <span>Export CSV (Ratings)</span>
+              </a>
+              <a href="/api/admin/export.json" class="btn btn--pop btn--sm magnetic" download="full_export.json">
+                <span>Export JSON</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="kpi-strip">
+            <article class="bento-card card--ink kpi-card kpi-card--hero">
+              <div class="kpi-card__head">
+                <span class="kpi-card__label">Fleiss' Kappa</span>
+                <span id="admin-kappa-pill" class="kpi-pill tnum">--</span>
+              </div>
+              <div class="kpi-card__value-row">
+                <span id="admin-kappa-val" class="kpi-card__value tnum">--</span>
+              </div>
+              <div class="kpi-card__foot">
+                <span id="admin-kappa-sub" class="kpi-card__meta tnum">Evaluated: -- segments</span>
+              </div>
+            </article>
+
+            <article class="bento-card kpi-card">
+              <div class="kpi-card__head">
+                <span class="kpi-card__label">ICC(2,1) Interaction Quality</span>
+              </div>
+              <div class="kpi-card__value-row">
+                <span id="admin-icc-iq-val" class="kpi-card__value tnum">--</span>
+              </div>
+              <div class="kpi-card__foot">
+                <span id="admin-icc-sub" class="kpi-card__meta tnum">Emp -- · Eng -- · CSAT --</span>
+              </div>
+            </article>
+
+            <article class="bento-card kpi-card">
+              <div class="kpi-card__head">
+                <span class="kpi-card__label">Krippendorff's Alpha</span>
+              </div>
+              <div class="kpi-card__value-row">
+                <span id="admin-alpha-val" class="kpi-card__value tnum">--</span>
+              </div>
+              <div class="kpi-card__foot">
+                <span id="admin-alpha-sub" class="kpi-card__meta tnum">IQ α -- · CSAT α --</span>
+              </div>
+            </article>
+
+            <article class="bento-card kpi-card">
+              <div class="kpi-card__head">
+                <span class="kpi-card__label">Total Labeled</span>
+              </div>
+              <div class="kpi-card__value-row">
+                <span id="admin-total-val" class="kpi-card__value tnum">0</span>
+              </div>
+              <div class="kpi-card__foot">
+                <span id="admin-total-sub" class="kpi-card__meta tnum">0 segments · 0 calls</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="admin-mid">
+            <article class="bento-card chart-card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Class Distribution</h2>
+                  <p id="admin-dist-sub" class="card-subtitle tnum">สัดส่วนป้ายกำกับอารมณ์</p>
+                </div>
+                <div id="admin-dist-seg" class="seg seg--compact" role="group" aria-label="Distribution mode">
+                  <span class="seg__thumb" aria-hidden="true"></span>
+                  <button type="button" class="seg__btn is-active" data-dist-mode="majority">Majority</button>
+                  <button type="button" class="seg__btn" data-dist-mode="raw">Raw</button>
+                </div>
+              </div>
+              <div id="admin-dist-chart" class="chart-stage"></div>
+            </article>
+
+            <article class="bento-card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">+ Create Annotator</h2>
+                  <p class="card-subtitle">สร้างรหัส Access Code ส่วนตัวให้ผู้ช่วยติดป้าย</p>
+                </div>
+              </div>
+
+              <form id="create-user-form" class="modal-form" novalidate>
+                <div class="form-field">
+                  <label class="form-label" for="new-user-name">ชื่อผู้ใช้งาน (Display Name)</label>
+                  <input id="new-user-name" class="form-input" type="text" placeholder="เช่น Annotator A" required />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="new-user-role">บทบาท (Role)</label>
+                  <select id="new-user-role" class="form-input">
+                    <option value="annotator">annotator</option>
+                    <option value="admin">admin</option>
+                  </select>
+                </div>
+                <div id="create-user-error" class="form-error hidden" role="alert"></div>
+                <button type="submit" id="btn-create-user" class="btn btn--pop magnetic">สร้างผู้ใช้งาน</button>
+              </form>
+
+              <div id="created-code-box" class="created-code-box hidden">
+                <div class="created-code-box__head">
+                  <span id="created-code-title" class="created-code-box__label">รหัสใหม่ (แสดงครั้งเดียว)</span>
+                </div>
+                <div id="created-code-value" class="created-code-box__code mono selectable">--</div>
+                <div class="created-code-box__actions">
+                  <button type="button" id="btn-copy-code" class="btn btn--ink-pill btn--sm">Copy Code</button>
+                  <button type="button" id="btn-copy-invite" class="btn btn--pop btn--sm">Copy Invite Link</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <article class="bento-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Annotators Progress</h2>
+                <p class="card-subtitle">ความคืบหน้าและการจัดการสิทธิ์เข้าถึง</p>
+              </div>
+            </div>
+            <div id="admin-users-list" class="admin-table-wrap"></div>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Tie Cases</h2>
+                <p id="admin-ties-sub" class="card-subtitle tnum">ท่อนเสียงที่คะแนนโหวตเสมอกัน (รอพิจารณา)</p>
+              </div>
+            </div>
+            <div id="admin-ties-list" class="admin-table-wrap"></div>
+          </article>
+        </section>
+      </main>
+
+      <!-- Mobile Bottom Pill Dock (<= 760px) -->
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation">
+        <span id="mobile-nav-thumb" class="mobile-nav__thumb" aria-hidden="true"></span>
+        <button type="button" class="mobile-nav__btn is-active" data-view="calls" aria-current="page">
+          <svg class="icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          <span>Calls</span>
+        </button>
+        <button type="button" class="mobile-nav__btn" data-view="label">
+          <svg class="icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+          <span>Label</span>
+        </button>
+        <button type="button" id="mobile-nav-admin" class="mobile-nav__btn hidden" data-view="admin">
+          <svg class="icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          <span>Admin</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ================================================================
+         CALIBRATION GUIDE MODAL (?)
+         ================================================================ -->
+    <div id="calibration-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="calibration-title">
+      <div class="modal-card modal-card--wide">
+        <div class="modal-header">
+          <h2 id="calibration-title" class="modal-title">คู่มือเกณฑ์อารมณ์ (Calibration Guide)</h2>
+          <button type="button" id="btn-calibration-close" class="circle-btn circle-btn--sm" aria-label="ปิดคู่มือ">
+            <svg class="icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body calibration-body">
+          <div class="calib-compare">
+            <div class="calib-compare__title">จุดแยกสำคัญ: Angry vs Frustrated</div>
+            <div class="calib-compare__grid">
+              <div class="calib-compare__item">
+                <strong>Angry (โกรธ)</strong>
+                <span>น้ำเสียงพุ่งใส่บุคคล/องค์กรโดยตรง แข็งกร้าว ตะคอก ดุดัน กดดัน หรือกล่าวโทษอย่างรุนแรง</span>
+              </div>
+              <div class="calib-compare__item">
+                <strong>Frustrated (หงุดหงิด)</strong>
+                <span>รำคาญใจ ท้อแท้ ติดขัด ถอนหายใจ พูดซ้ำเพราะระบบหรือกระบวนการล่าช้า แต่ยังไม่ระเบิดอารมณ์โกรธ</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="calib-list">
+            <div class="calib-row"><strong>1. Angry (โกรธ)</strong><span>โกรธเกรี้ยว เสียงดังหรือกดเสียงต่ำแบบข่มขู่ ตำหนิรุนแรง</span></div>
+            <div class="calib-row"><strong>2. Frustrated (หงุดหงิด)</strong><span>ไม่สบอารมณ์ ขัดใจ หงุดหงิดกับปัญหาหรือการรอคอย</span></div>
+            <div class="calib-row"><strong>3. Sad (เศร้า)</strong><span>เสียงสั่นเครือ อ่อนล้า สิ้นหวัง เสียใจ หรือผิดหวังลึกๆ</span></div>
+            <div class="calib-row"><strong>4. Neutral (ปกติ)</strong><span>น้ำเสียงเรียบ สุภาพ เป็นทางการ หรือสื่อสารข้อมูลตามปกติ</span></div>
+            <div class="calib-row"><strong>5. Happy (สุข)</strong><span>สดใส พอใจ ขอบคุณอย่างจริงใจ น้ำเสียงร่าเริงหรือโล่งใจชัดเจน</span></div>
+            <div class="calib-row"><strong>6. Unclear (ไม่แน่ใจ/เสียงเสีย)</strong><span>เสียงขาดหาย สัญญาณรบกวนหนัก ฟังไม่ชัด หรือตัดสินไม่ได้</span></div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="btn-calibration-ok" class="btn btn--pop btn--sm">เข้าใจแล้ว</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         CALL-LEVEL QA RATING MODAL (Schmitt & Ultes + CusEmo)
+         ================================================================ -->
+    <div id="rating-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="rating-modal-title">
+      <div class="modal-card modal-card--xl">
+        <div class="modal-header">
+          <div>
+            <h2 id="rating-modal-title" class="modal-title">ประเมินคุณภาพบทสนทนา (Call QA)</h2>
+            <p id="rating-modal-sub" class="card-subtitle mono">--</p>
+          </div>
+          <button type="button" id="btn-rating-close" class="circle-btn circle-btn--sm" aria-label="ปิดหน้าต่างประเมิน">
+            <svg class="icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <form id="rating-form" class="modal-form rating-form" novalidate>
+          <!-- Interaction Quality 1-5 -->
+          <div class="rating-section">
+            <div class="rating-section__head">
+              <span class="rating-section__title">Interaction Quality (Schmitt &amp; Ultes, 2015)</span>
+              <span class="rating-section__hint">1–5 ระดับความพึงพอใจภาพรวมของบทสนทนา</span>
+            </div>
+            <div id="iq-options" class="iq-grid" role="radiogroup" aria-label="Interaction Quality"></div>
+          </div>
+
+          <!-- CusEmo Context Ratings 0-10 -->
+          <div class="rating-section">
+            <div class="rating-section__head">
+              <span class="rating-section__title">CusEmo Context Ratings (Feng &amp; Devillers, 2023)</span>
+              <span class="rating-section__hint">ระดับคะแนน 0–10</span>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-field">
+                <div class="slider-field__top">
+                  <label class="form-label" for="rating-empathy">Agent Empathy (ความเห็นอกเห็นใจของพนักงาน)</label>
+                  <span id="rating-empathy-val" class="slider-val tnum">5</span>
+                </div>
+                <input id="rating-empathy" class="range-input" type="range" min="0" max="10" step="1" value="5" />
+              </div>
+
+              <div class="slider-field">
+                <div class="slider-field__top">
+                  <label class="form-label" for="rating-engagement">Agent Engagement (ความใส่ใจและกระตือรือร้น)</label>
+                  <span id="rating-engagement-val" class="slider-val tnum">5</span>
+                </div>
+                <input id="rating-engagement" class="range-input" type="range" min="0" max="10" step="1" value="5" />
+              </div>
+
+              <div class="slider-field">
+                <div class="slider-field__top">
+                  <label class="form-label" for="rating-csat">Client Overall Satisfaction (ความพึงพอใจลูกค้า)</label>
+                  <span id="rating-csat-val" class="slider-val tnum">5</span>
+                </div>
+                <input id="rating-csat" class="range-input" type="range" min="0" max="10" step="1" value="5" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Resolution -->
+          <div class="rating-section">
+            <div class="rating-section__head">
+              <span class="rating-section__title">Resolution (ผลลัพธ์การแก้ปัญหา)</span>
+            </div>
+            <div id="resolution-options" class="resolution-grid" role="radiogroup" aria-label="Call resolution"></div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="rating-note">หมายเหตุเพิ่มเติม (Optional Note)</label>
+            <textarea id="rating-note" class="form-input form-textarea" placeholder="บันทึกรายละเอียดเพิ่มเติมถ้ามี..."></textarea>
+          </div>
+
+          <div id="rating-error" class="form-error hidden" role="alert"></div>
+
+          <div class="modal-footer">
+            <button type="button" id="btn-rating-cancel" class="btn btn--ghost">ปิด</button>
+            <button type="submit" id="btn-rating-save" class="btn btn--pop magnetic">บันทึกผลประเมินสาย</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         DELETE USER CONFIRMATION MODAL
+         ================================================================ -->
+    <div id="delete-user-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="delete-user-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="delete-user-title" class="modal-title">ยืนยันการลบผู้ใช้งาน</h2>
+          <button type="button" id="btn-delete-user-close" class="circle-btn circle-btn--sm" aria-label="ปิดหน้าต่างยืนยันการลบ">
+            <svg class="icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <p id="delete-user-desc" class="card-subtitle">--</p>
+          <div id="delete-user-impact" class="delete-impact-box tnum">--</div>
+          <div id="delete-user-error" class="form-error hidden" role="alert"></div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="btn-delete-user-cancel" class="btn btn--ghost">ยกเลิก</button>
+          <button type="button" id="btn-delete-user-confirm" class="btn btn--danger">ลบผู้ใช้งาน</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toasts -->
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true">
+      <div id="toast-list" class="toast-list"></div>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

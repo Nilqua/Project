@@ -16,9 +16,10 @@
 - [x] สกัดค่า Continuous Valence จาก Softmax Probabilities
 - [x] ทดสอบ Pipeline บนไฟล์สนทนาจริง (`call_1`, `call_2`) ใน `evaluate_call_center_real.py`
 - [x] จัดระเบียบโครงสร้างโค้ด สคริปต์ และผลลัพธ์สำหรับเริ่ม Project 2 (แยกสคริปต์เก่าเข้า `scripts/archive/`, ลบ hardcoded paths, อัปเดต default checkpoint เป็น `best_wav2vec_both.pt`)
+- [x] พัฒนาเว็บแอปช่วยติดป้าย Thai-H2H (`labeling_app/` บน `127.0.0.1:8085`, `ser-labeling.service`, สไตล์ Talmo Monochrome + `matugen` พร้อมระบบ Access Code รายบุคคล, Quality Guard 50%, คำนวณ Fleiss' Kappa/ICC/Alpha และ `teardown.sh`) — หั่นเสียง 15 สายได้ 426 ท่อน
 - [ ] พัฒนาระบบ Role Assignment อัตโนมัติ (ตรวจจับท่อนทักทายเปิดสายของ Agent เพื่อระบุตัวตนคู่สนทนาบน Mono Audio)
 - [ ] ทดลองใช้ EMA (Exponential Moving Average) เกลี่ยเส้นอารมณ์บน Sliding Window แทน Moving Average เดิม
-- [ ] ทดสอบและเปรียบเทียบกับ dataset ตัวอื่นที่มี ground truth label เป็นผลเฉลย และทดลองจัดทำ label เองแบบ majority vote หลายผู้ประเมินบนชุดข้อมูลที่ไม่มี label (อ.ทัศนวรรณ & อ.สุนีย์)
+- [ ] เก็บผลโหวต Majority Vote จากผู้ประเมิน 3 คนบน 15 สายผ่านเว็บติดป้าย + ทดสอบเทียบกับ dataset ตัวอื่นที่มี ground truth label (อ.ทัศนวรรณ & อ.สุนีย์)
 
 ## ระยะที่ 3: ระบบคำนวณคะแนนบริการและการวิเคราะห์ [ต้นแบบ / งานหลัก Project 2]
 - [x] ออกแบบสูตรคำนวณคะแนนการบริการเบื้องต้น (Agent Baseline Stability + Customer De-escalation Bonus)

@@ -81,6 +81,7 @@
 - `call_ratings`: `user_id`, `call_id`, `interaction_quality` (1–5), `agent_empathy` (0–10), `agent_engagement` (0–10), `client_satisfaction` (0–10), `resolution`, `note`, `updated_at` *(unique `(user_id, call_id)`)*
 
 ## บันทึกที่เกี่ยวข้อง
+- [[Labeling-Web-Plan|แผนการสร้างเว็บติดป้าย (Approved)]]
 - [[Requirements|ข้อกำหนดและขอบเขต Project 2]]
 - [[References-and-Scoring-Rubric|งานวิจัยอ้างอิงและเกณฑ์ Rubric]]
 - [[Context|โครงสร้างโค้ดและบริบทโครงงาน]]

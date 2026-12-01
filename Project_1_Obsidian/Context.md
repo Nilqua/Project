@@ -9,8 +9,12 @@
 - **อาจารย์ที่ปรึกษา:** ผศ.ดร.วีณาวดี ม่วงอ้น (`CPL24`)
 
 ## โครงสร้างโฟลเดอร์ (`/home/naslia/Study/Project1/`)
+- `Dataset_local/` *(นอก git, บน SSD เครื่อง)* — ชุดข้อมูลพร้อมใช้งานออฟไลน์หลังถอด `Hard D`:
+  - `ThaiSER/` (13 GB, `61,972` ไฟล์ `.flac` + `emotion_label.json`)
+  - `ThaiH2H_selected_15/` (`15` สายคัดสรร, `380` ท่อนพูด: `30` stereo `.wav`, `15` mixed `.wav`, `30` `.txt`, `selected_15_manifest.json`)
 - `Code/` — Git repo หลัก (`main`), ใช้ Python 3.12.13 (`.venv` via `uv`)
   - `Dataset` -> symlink ไป `/run/media/naslia/Hard D/Dataset` (นอก git)
+  - `labeling_app/` — เว็บแอปช่วยติดป้าย Thai-H2H สไตล์ Talmo Monochrome + `matugen` (`FastAPI + SQLite` บน `127.0.0.1:8085` ผ่าน `ser-labeling.service`, เชื่อมการ์ดใน `homeDashboard`, รองรับ Cloudflare Tunnel; โฟลเดอร์ `labeling_app/data/` ที่เก็บคลิป `.mp3`, `labeling.db`, `initial_codes.txt` ถูก gitignore ไว้ และมี `scripts/teardown.sh` สำหรับถอดระบบหลังเก็บข้อมูลเสร็จ)
   - `Project_1_Obsidian/` -> เชื่อม symlink มาที่ `Nowa/Projects/Project thesis` (ไฟล์ `Advice/` ถูก gitignore ไว้)
   - `outputs/` (นอก git) แบ่งเป็น `experiments/`, `real_calls/`, `samples/`, `archive/`
   - *คำเตือน*: active scripts ใช้ relative `PROJECT_ROOT` ทั้งหมดแล้ว (เหลือเฉพาะ `.venv` และไฟล์ใน `scripts/archive/` ที่ยังอ้างอิงพาธ `/home/naslia/Study/Project1/...` เดิม)
@@ -39,6 +43,7 @@
 - **ข้อสังเกตสายจริงจากสไลด์สอบ (`Project1-Slide.pdf` หน้า 51–53):** บนสายจริง Thai-H2H (`#477`, `#474`, `#1099`) โมเดล `Wav2Vec2 Both` ให้เส้นอารมณ์สมจริงกว่า `Sentence` (ซึ่งเทไป `Frustrated` เกือบตลอดสาย)
 
 ## บันทึกที่เกี่ยวข้อง
+- [[Labeling-Web-Plan|แผนการสร้างเว็บติดป้าย (Approved)]]
 - [[Requirements|ข้อกำหนดและขอบเขต Project 2]]
 - [[References-and-Scoring-Rubric|งานวิจัยอ้างอิงและเกณฑ์ Rubric]]
 - [[Labeling-Web-Spec|โครงร่างเว็บติดป้าย (Labeling Web)]]
