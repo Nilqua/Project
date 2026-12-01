@@ -33,7 +33,7 @@ const state = {
   currentCallData: null,
   currentIndex: 0,
   transcriptOpen: false,
-  drawerOpen: false,
+  drawerOpen: true,
   maxPlayedTime: 0,
   lastAudioTime: 0,
   audioEnded: false,
