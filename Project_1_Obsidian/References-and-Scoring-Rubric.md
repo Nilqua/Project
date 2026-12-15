@@ -18,10 +18,10 @@
    - **การใช้ในโครงงาน:** สนับสนุนสถาปัตยกรรม Self-Supervised Model (`Wav2Vec 2.0`) ในระบบ Call Center จริง และการจับอารมณ์เชิงลบเพื่อประเมินการคลี่คลายสถานการณ์ (**De-escalation**)
 
 ### กลุ่มที่ 2: การประเมินความพึงพอใจลูกค้าและอารมณ์ตลอดทั้งสาย (รองรับสูตร 2)
-4. **Ando, A., Masumura, R., Kamiyama, H., Kobashikawa, S., Aono, Y., & Toda, T. (2020).** *Customer Satisfaction Estimation in Contact Center Calls Based on a Hierarchical Multi-Task Model.* IEEE/ACM Transactions on Audio, Speech, and Language Processing, 28, 715–728.
+4. **Ando, A., Masumura, R., Kamiyama, H., Kobashikawa, S., Aono, Y., & Toda, T. (2020).** *Customer Satisfaction Estimation in Contact Center Calls Based on a Hierarchical Multi-Task Model.* IEEE/ACM Transactions on Audio, Speech, and Language Processing, 28, 715–728. *(โหลด PDF ไว้แล้วที่ `Files/References/Ando_2020_CSAT_ContactCenter_Hierarchical_TASLP.pdf`)*
    - **DOI:** `https://doi.org/10.1109/TASLP.2020.2966857`
    - **การใช้ในโครงงาน:** รองรับการนำพฤติกรรมเสียงตลอดทั้งสายของ**ทั้งลูกค้าและพนักงาน**มาประมาณค่า Customer Satisfaction (**CSAT**)
-5. **Lee, C. M., & Narayanan, S. S. (2005).** *Toward Detecting Emotions in Spoken Dialogs.* IEEE Transactions on Speech and Audio Processing, 13(2), 293–303.
+5. **Lee, C. M., & Narayanan, S. S. (2005).** *Toward Detecting Emotions in Spoken Dialogs.* IEEE Transactions on Speech and Audio Processing, 13(2), 293–303. *(โหลด PDF ไว้แล้วที่ `Files/References/Lee_Narayanan_2005_Emotions_Spoken_Dialogs_IEEE.pdf`)*
    - **DOI:** `https://doi.org/10.1109/TSA.2004.838534`
    - **การใช้ในโครงงาน:** งานฐานระดับ IEEE เรื่องการตรวจจับอารมณ์เชิงลบในบทสนทนา Call Center เพื่อใช้คัดกรองและแจ้งเตือน QA
 
@@ -35,7 +35,7 @@
    - **การใช้ในโครงงาน:** พิสูจน์ในบริบทสาย Call Center จริงว่าลูกค้าประเมินคุณภาพการบริการจาก **จุดพีคทางอารมณ์ (Peak)** และ **ช่วงปลายของการสนทนา (End)** มากเป็นพิเศษ — ใช้รองรับ **สูตร 1 (ต้น+ท้าย / Peak-End)**
 
 ### กลุ่มที่ 4: เกณฑ์ประเมินคุณภาพบทสนทนาและบริการสำหรับผู้ประเมิน (Human QA Rubric)
-7. **Schmitt, A., & Ultes, S. (2015).** *Interaction Quality: Assessing the quality of ongoing spoken dialog interaction by experts—And how it relates to user satisfaction.* Speech Communication, 74, 12–36.
+7. **Schmitt, A., & Ultes, S. (2015).** *Interaction Quality: Assessing the quality of ongoing spoken dialog interaction by experts—And how it relates to user satisfaction.* Speech Communication, 74, 12–36. *(โหลด PDF ไว้แล้วที่ `Files/References/Schmitt_Ultes_2015_Interaction_Quality_SpeechComm.pdf`)*
    - **DOI:** `https://doi.org/10.1016/j.specom.2015.06.003`
    - **การใช้ในโครงงาน:** มาตรฐานสเกล 5 ระดับ (**Interaction Quality: 5–1**) ที่ตีพิมพ์ตรงตัวสำหรับให้ผู้เชี่ยวชาญ/ผู้ประเมินให้คะแนนคุณภาพบทสนทนาเสียง
 8. **Parasuraman, A., Zeithaml, V. A., & Berry, L. L. (1988).** *SERVQUAL: A Multiple-Item Scale for Measuring Consumer Perceptions of Service Quality.* Journal of Retailing, 64(1), 12–40 **ร่วมกับ Smith, P. C., & Kendall, L. M. (1963).** *Retranslation of expectations: An approach to the construction of unambiguous anchors for rating scales.* Journal of Applied Psychology, 47(2), 149–155. (`https://doi.org/10.1037/h0047060`)
@@ -45,7 +45,7 @@
 9. **Wongpithayadisai, J., Chaksangchaichot, C., Sangnark, S., Prakrankamanant, P., Gangwanpongpun, K., Boonpunmongkol, S., Milindasuta, P., Na-Pombejra, D., Nutanong, S., & Chuangsuwanich, E. (2025).** *THAI Speech Emotion Recognition (THAI-SER) corpus.* *(โหลด PDF ไว้แล้วที่ `Files/References/Wongpithayadisai_2025_THAI_SER_Corpus_arXiv2507.09618.pdf`)*
    - **URL:** `https://arxiv.org/abs/2507.09618`
    **ร่วมกับ Fleiss, J. L. (1971).** *Measuring nominal scale agreement among many raters.* Psychological Bulletin, 76(5), 378–382. (`https://doi.org/10.1037/h0031619`)
-   **และ Landis, J. R., & Koch, G. G. (1977).** *The measurement of observer agreement for categorical data.* Biometrics, 33(1), 159–174. (`https://doi.org/10.2307/2529310`)
+   **และ Landis, J. R., & Koch, G. G. (1977).** *The measurement of observer agreement for categorical data.* Biometrics, 33(1), 159–174. (`https://doi.org/10.2307/2529310`) *(โหลด PDF ไว้แล้วที่ `Files/References/Landis_Koch_1977_Observer_Agreement_Biometrics.pdf`)*
    - **การใช้ในโครงงาน:** อ้างอิงชุดข้อมูล ThaiSER, ป้าย `majority_emo` และมาตรฐานคำนวณ/แปลผล **`Fleiss' Kappa`** สำหรับงาน Self-Labeling 3 คน
 
 ---

@@ -5,7 +5,7 @@
 
 ## ทีมงานและหน้าที่
 - **ธนากร ฉายกองบุญ** (`660710083`): สกัดคุณลักษณะเสียง, โมเดล AI & Rating Engine, Web Backend (FastAPI)
-- **ฉัตรมงคล สุรภาคย์พงศ์** (`660710587`): อัปโหลด/เตรียมสัญญาณเสียง, Web Frontend & Dashboard (React)
+- **ฉัตรมงคล สุรภาคย์พงศ์** (`660710587`): อัปโหลด/เตรียมสัญญาณเสียง, Web Frontend & Dashboard (React — repo ของ Top: `https://github.com/EXTOP18/Vibedesk-website`)
 - **อาจารย์ที่ปรึกษา:** ผศ.ดร.วีณาวดี ม่วงอ้น (`CPL24`)
 
 ## โครงสร้างโฟลเดอร์ (`/home/naslia/Study/Project1/`)
@@ -32,9 +32,9 @@
 - **ค่าเริ่มต้นการวิเคราะห์ (`evaluate_call_center_real.py`):** Sliding Window `4.0s`, Hop `1.0s`, default checkpoint `Models/best_wav2vec_both.pt`, โฟลเดอร์ผลลัพธ์ `outputs/real_calls/`
 
 ## สคริปต์หลัก (`Code/scripts/`)
-- `data_prep/`: `organize_thaiser.py`, `mix_audio.py`, `diarize_audio.py`, `cluster_speakers.py`
-- `training/`: `train_cnn.py`, `train_wav2vec.py`, `run_experiments.py` (รองรับ `--dry_run`, `--report`)
-- `evaluation/`: `evaluate_call_center_real.py` — รันโมเดลกับสายจริง Thai-H2H + คำนวณ Continuous Valence + สร้างกราฟ 300 DPI
+- `data_prep/`: `organize_thaiser.py` (รองรับ `--label_source majority_emo|assigned_emo`, `--mic`, และสร้าง `dataset_manifest.json` + `class_distribution.json`), `mix_audio.py`, `diarize_audio.py`, `cluster_speakers.py`
+- `training/`: `train_cnn.py`, `train_wav2vec.py` (อัปเกรดรองรับ `majority_emo` manifest, Data Augmentation 8kHz/Noise/Pitch, AMP FP16 + Gradient Checkpointing + Dynamic Padding + Grad Accum สำหรับ VRAM 4 GB, `--class_weights`, และ Confusion Matrix plot), `run_experiments.py` (รองรับ `--dry_run`, `--report`)
+- `evaluation/`: `scoring_engine.py` (โมดูล EMA/MA smoothing, สูตรคะแนน 3 แบบ `S_peak_end` / `S_full_avg` / `S_hybrid` + Supervisor Flag, Auto Role Assignment, Critical Moments, Spearman/Pearson/MAE), `evaluate_scoring_15calls.py` (ประเมิน 3 ชั้นบน 15 สาย + พล็อตกราฟ 4 รูป 300 DPI ทั้งโหมด `--from_labels_only` และ `--model_path`), `evaluate_call_center_real.py` — รันโมเดลกับสายจริง Thai-H2H + สร้างกราฟรายสาย 300 DPI
 - `archive/`: `rename_h2h_final.py`, `test_match.py`, `pipeline_test.py`, `use_graph.py`, `extract_emotion_samples.py`, `generate_call_center_graphs.py` (เก็บสคริปต์ทดลอง/เดโม Project 1 ไว้อ้างอิง)
 
 ## ผลทดลองระยะที่ 1 (`outputs/experiments/experiment_results_summary.md`)
