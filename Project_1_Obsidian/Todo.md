@@ -20,6 +20,7 @@
 - [x] พัฒนาระบบ Role Assignment อัตโนมัติ (`assign_roles_from_turns` ใน `scripts/evaluation/scoring_engine.py` พร้อมรองรับ `swap_roles`) — *(รอเชื่อมต่อเข้า FastAPI + ทดสอบ DER บน Mono Audio)*
 - [x] พัฒนาและทดสอบ EMA (Exponential Moving Average) เกลี่ยเส้นอารมณ์เทียบ Raw / Moving Average (`scoring_engine.py` + `evaluate_scoring_15calls.py` — รันตรวจสอบบน `mock_dev_fixture` แล้ว, รอรันซ้ำกับโมเดลจริง + เฉลย 3 คน)
 - [ ] เก็บผลโหวต Majority Vote จากผู้ประเมิน 3 คนบน 15 สายผ่านเว็บติดป้าย (`Top` 426/426, `Max` 125/426, รอปิดให้ครบ 3 คนจริง) + รันเทรน `Wav2Vec2` ใหม่ด้วย `majority_emo` + Data Augmentation (`organize_thaiser.py` & `train_wav2vec.py` พร้อมรันแล้ว)
+- [ ] **วิเคราะห์และสรุปผลเชิงประจักษ์ว่าโมเดล AI (เทรนจาก `ThaiSER`) นำมาใช้กับสาย Call Center จริง (`Thai-H2H`) ได้จริงแค่ไหน** — วัดผลเทียบก่อน-หลังเทรนใหม่ด้วย Accuracy, Macro-F1, Per-Class F1 และ Confusion Matrix *(ต้องรอผล label จริงครบ 3 คนก่อนจึงสรุปได้)*
 - [x] พัฒนาและทดลองสูตรให้คะแนน 3 แบบ (`S_peak_end`, `S_full_avg`, `S_hybrid` + Supervisor Flag) พร้อมกราฟ Visualization เปรียบเทียบ 3 สูตร, Scatter Correlation, Class Distribution, และ EMA Sweep (`scoring_engine.py`, `evaluate_scoring_15calls.py`, `tests/test_scoring_and_prep.py` 7/7 ผ่าน — รอรันซ้ำด้วยโมเดลจริงและผลโหวตจริง 3 คน)
 
 ## ระยะที่ 3: ระบบคำนวณคะแนนบริการและการวิเคราะห์ [ต้นแบบ / งานหลัก Project 2]
